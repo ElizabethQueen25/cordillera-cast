@@ -1,0 +1,218 @@
+{
+ "periodo": "16–30 de junio de 2024 (validación: las redes no la vieron)",
+ "zona": "1823 píxeles de 3 km entre 2,000 y 4,500 m",
+ "decisiones": {
+  "helada": {
+   "nombre": "Helada (mínima ≤ 0 °C)",
+   "unidad": "píxel-noche",
+   "qasa": {
+    "eventos": 1650,
+    "avisos": 1112,
+    "aciertos": 862,
+    "falsas_alarmas": 250,
+    "perdidas": 788,
+    "pod": 0.522,
+    "far": 0.225,
+    "csi": 0.454,
+    "exactitud": 0.959
+   },
+   "gfs": {
+    "eventos": 1650,
+    "avisos": 3038,
+    "aciertos": 525,
+    "falsas_alarmas": 2513,
+    "perdidas": 1125,
+    "pod": 0.318,
+    "far": 0.827,
+    "csi": 0.126,
+    "exactitud": 0.857
+   },
+   "qasa_alerta_naranja": {
+    "eventos": 1650,
+    "avisos": 2630,
+    "aciertos": 1415,
+    "falsas_alarmas": 1215,
+    "perdidas": 235,
+    "pod": 0.858,
+    "far": 0.462,
+    "csi": 0.494,
+    "exactitud": 0.943
+   },
+   "qasa_alerta_roja": {
+    "eventos": 1650,
+    "avisos": 1112,
+    "aciertos": 862,
+    "falsas_alarmas": 250,
+    "perdidas": 788,
+    "pod": 0.522,
+    "far": 0.225,
+    "csi": 0.454,
+    "exactitud": 0.959
+   }
+  },
+  "helada_agronomica": {
+   "nombre": "Helada agronómica (mínima ≤ 3 °C)",
+   "unidad": "píxel-noche",
+   "qasa": {
+    "eventos": 10173,
+    "avisos": 9189,
+    "aciertos": 8724,
+    "falsas_alarmas": 465,
+    "perdidas": 1449,
+    "pod": 0.858,
+    "far": 0.051,
+    "csi": 0.82,
+    "exactitud": 0.925
+   },
+   "gfs": {
+    "eventos": 10173,
+    "avisos": 9063,
+    "aciertos": 6000,
+    "falsas_alarmas": 3063,
+    "perdidas": 4173,
+    "pod": 0.59,
+    "far": 0.338,
+    "csi": 0.453,
+    "exactitud": 0.716
+   }
+  },
+  "incendio": {
+   "nombre": "Peligro de incendio alto (Fosberg ≥ 35)",
+   "unidad": "píxel-día",
+   "qasa": {
+    "eventos": 3053,
+    "avisos": 1791,
+    "aciertos": 1390,
+    "falsas_alarmas": 401,
+    "perdidas": 1663,
+    "pod": 0.455,
+    "far": 0.224,
+    "csi": 0.402,
+    "exactitud": 0.919
+   },
+   "gfs": {
+    "eventos": 3053,
+    "avisos": 0,
+    "aciertos": 0,
+    "falsas_alarmas": 0,
+    "perdidas": 3053,
+    "pod": 0.0,
+    "far": 0.0,
+    "csi": 0.0,
+    "exactitud": 0.88
+   }
+  },
+  "fumigacion": {
+   "nombre": "Hora buena para fumigar",
+   "unidad": "píxel-hora",
+   "qasa": {
+    "eventos": 134635,
+    "avisos": 138392,
+    "aciertos": 99343,
+    "falsas_alarmas": 39049,
+    "perdidas": 35292,
+    "pod": 0.738,
+    "far": 0.282,
+    "csi": 0.572,
+    "exactitud": 0.776,
+    "clase_correcta": 0.641
+   },
+   "gfs": {
+    "eventos": 134635,
+    "avisos": 189547,
+    "aciertos": 93769,
+    "falsas_alarmas": 95778,
+    "perdidas": 40866,
+    "pod": 0.696,
+    "far": 0.505,
+    "csi": 0.407,
+    "exactitud": 0.588,
+    "clase_correcta": 0.458
+   }
+  },
+  "animales": {
+   "nombre": "Frío para los animales (sensación térmica ≤ 0 °C)",
+   "unidad": "píxel-noche",
+   "qasa": {
+    "eventos": 9230,
+    "avisos": 6484,
+    "aciertos": 6197,
+    "falsas_alarmas": 287,
+    "perdidas": 3033,
+    "pod": 0.671,
+    "far": 0.044,
+    "csi": 0.651,
+    "exactitud": 0.87
+   },
+   "gfs": {
+    "eventos": 9230,
+    "avisos": 5339,
+    "aciertos": 3729,
+    "falsas_alarmas": 1610,
+    "perdidas": 5501,
+    "pod": 0.404,
+    "far": 0.302,
+    "csi": 0.344,
+    "exactitud": 0.721
+   }
+  }
+ },
+ "rmse_tmin": {
+  "qasa": 0.87,
+  "gfs": 3.4
+ },
+ "probabilidad_helada": {
+  "brier": 0.0287,
+  "brier_climatologia": 0.0605,
+  "brier_skill": 0.525,
+  "fiabilidad": [
+   {
+    "rango": "0–5 %",
+    "p_media": 0.003,
+    "frecuencia_real": 0.002,
+    "n": 20864
+   },
+   {
+    "rango": "5–20 %",
+    "p_media": 0.11,
+    "frecuencia_real": 0.096,
+    "n": 2028
+   },
+   {
+    "rango": "20–50 %",
+    "p_media": 0.333,
+    "frecuencia_real": 0.364,
+    "n": 1518
+   },
+   {
+    "rango": "50–80 %",
+    "p_media": 0.638,
+    "frecuencia_real": 0.716,
+    "n": 820
+   },
+   {
+    "rango": "80–95 %",
+    "p_media": 0.864,
+    "frecuencia_real": 0.934,
+    "n": 241
+   },
+   {
+    "rango": "95–100 %",
+    "p_media": 0.977,
+    "frecuencia_real": 0.98,
+    "n": 51
+   }
+  ]
+ },
+ "mae_fosberg": {
+  "qasa": 4.8,
+  "gfs": 12.3
+ },
+ "redes_fase_a": 3,
+ "score_val": 0.39602339267730713,
+ "titulares": [
+  "Heladas: Qasa avisa 86 de cada 100 heladas y el GFS 32; de los avisos del GFS, 83 % son falsas alarmas (Qasa: 46 %).",
+  "Mínima de la noche: Qasa se equivoca 0.9 °C en promedio (RMSE) y el GFS 3.4 °C.",
+  "Incendios: el GFS nunca marca peligro alto; Qasa detecta 46 % de los casos con 22 % de falsas alarmas."
+ ]
+}

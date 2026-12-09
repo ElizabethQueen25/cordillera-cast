@@ -8,9 +8,8 @@ Este ejemplo hace un "alerta de heladas" muy simple para las próximas 24 horas:
   2. Lo pasa por `predecir()`, que devuelve mapas de 3 km (70x35) de RH, T, U, V.
   3. Marca las zonas donde la temperatura baja de 0 °C y guarda un mapa en salidas/.
 
-IMPORTANTE: `predecir()` trae un MODELO DE RELLENO (interpolación + corrección por
-altura), solo para que el ejemplo corra. NO es un modelo válido para la hackathon.
-Reemplázalo por TU modelo de Kaggle, con los mismos pesos de tu submission final.
+`predecir()` usa el modelo Qasa con los mismos pesos de la submission (models/modelo.pt).
+El producto completo está en app/qasa.py (boletín) y app/app.py (app web).
 
 Uso:
     pip install -r requirements.txt
@@ -37,27 +36,26 @@ RAIZ = APP.parent                                # raíz del repositorio
 # ---------------------------------------------------------------------------
 # 1. TU MODELO VA AQUÍ
 # ---------------------------------------------------------------------------
-def predecir(Xw, static):
+_QASA = None
+
+
+def predecir(Xw, static, times):
     """
     Entrada:
-      Xw     : (N, 3, 17, 13, 4) ventanas [t-2, t-1, t] del GFS, en unidades físicas
-               (RH %, T K, U m/s, V m/s). Fila 0 = norte.
-      static : contenido de static.npz (dem, wrf_lats, wrf_lons, ...)
+      Xw     : (N, 3, 17, 13, 4) ventanas [t-2, t-1, t] del GFS (RH %, T K, U, V m/s). Fila 0 = norte.
+      static : contenido de static.npz
+      times  : (N,) 'YYYYMMDDHH' UTC de cada hora t
     Salida:
       Y      : (N, 70, 35, 4) mapas a 3 km, mismas unidades. FILA 0 = SUR (como en Kaggle).
 
-    Reemplaza este cuerpo por tu modelo. Ejemplo con PyTorch:
-        modelo = MiRed(); modelo.load_state_dict(torch.load("models/mi_modelo.pt"))
-        Xn = normalizar(Xw)            # igual que en tu entrenamiento
-        Y = desnormalizar(modelo(Xn))  # (N, 70, 35, 4)
+    Usa el modelo Qasa con los MISMOS pesos de la submission (models/modelo.pt). El modelo arma
+    internamente su propia ventana t-3 … t+3 a partir de la serie de horas, por eso basta la hora t.
     """
-    # --- MODELO DE RELLENO (no usar en la entrega) ---
-    Xt = Xw[:, -1]                                        # solo la hora t
-    Y = _interpolar_a_wrf(Xt, static["wrf_lats"], static["wrf_lons"])
-    dem = static["dem"].astype(np.float32)
-    dem_suave = _suavizar(dem, k=9)                       # relieve "visto" a baja resolución
-    Y[..., 1] -= 0.0065 * (dem - dem_suave)               # T baja ~6.5 °C por km extra de altura
-    return Y
+    global _QASA
+    from modelo import Qasa
+    if _QASA is None:
+        _QASA = Qasa.load(RAIZ / "models" / "modelo.pt", static, device="cpu")
+    return _QASA.predict(Xw[:, -1], times)
 
 
 # ---------------------------------------------------------------------------
@@ -140,7 +138,7 @@ def main():
     else:
         X, times = get_gfs_forecast(forecast_hours=a.horas, cache_path=str(APP / "gfs_cache.npz"))
     Xw, times = make_windows(X, times)
-    Y = predecir(Xw, static)
+    Y = predecir(Xw, static, times)
     assert Y.shape[1:] == (70, 35, 4), f"predecir() debe devolver (N, 70, 35, 4), devolvió {Y.shape}"
 
     tmin, hora_min, helada = alerta_heladas(Y, times)
