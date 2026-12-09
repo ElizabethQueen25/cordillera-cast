@@ -2,7 +2,7 @@
 
 **Integrantes:** Brayan Alonso Llamoctanta Tello (líder), Queen Elizabeth Machao Tello, Miguel Angel Alexander Oliva Loayza, Benjamin Cano Aviles  
 **Producto:** se ejecuta en local, ver README (`streamlit run app/app.py`)  
-**Video pitch:** [link]
+**Video pitch:** https://youtu.be/vCDARCa7fLc
 
 ---
 

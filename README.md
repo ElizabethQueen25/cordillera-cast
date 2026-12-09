@@ -29,7 +29,7 @@ para la municipalidad, la agencia agraria o el COER.
 
 **Equipo:** Bazinga · **Integrantes:** Brayan Alonso Llamoctanta Tello (líder), Queen Elizabeth Machao Tello, Miguel Angel Alexander Oliva Loayza, Benjamin Cano Aviles
 
-**Video pitch:** [link]
+**Video pitch:** https://youtu.be/vCDARCa7fLc
 
 ---
 
